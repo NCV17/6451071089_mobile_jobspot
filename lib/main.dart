@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'apps/app.dart';
-import 'controller/auth_controller.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:jobspot/firebase_options.dart';
+import 'package:jobspot/core/config/app.dart';
+import 'package:jobspot/features/auth/presentation/controllers/auth_controller.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   runApp(
     MultiProvider(
       providers: [
